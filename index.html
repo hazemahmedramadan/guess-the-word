@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Guess The Word</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header class="top-bar">
+      <div class="brand">
+        <h1>Guess The Word</h1>
+        <span class="badge" id="category-badge">Tech</span>
+      </div>
+      <div class="header-controls">
+        <div class="stats-pill" title="Current Streak">
+          <span class="stat-label">Streak</span>
+          <span class="stat-value" id="streak-count">0</span>
+        </div>
+        <div class="stats-pill" title="Total Wins">
+          <span class="stat-label">Wins</span>
+          <span class="stat-value" id="wins-count">0</span>
+        </div>
+        <select id="category-select" aria-label="Word Category">
+          <option value="all">All Words</option>
+          <option value="tech">Tech & Code</option>
+          <option value="nature">Nature</option>
+          <option value="everyday">Everyday</option>
+        </select>
+        <button class="icon-btn" id="new-game-btn" type="button" title="New Word">
+          New Word
+        </button>
+      </div>
+    </header>
+
+    <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+    <main class="game-container">
+      <section class="game-area">
+        <div class="inputs" aria-label="Word grid"></div>
+
+        <div class="actions">
+          <button class="check" type="button">Check Word</button>
+          <button class="hint" type="button">
+            Hint (<span id="hint-count">2</span>)
+          </button>
+        </div>
+
+        <div class="keyboard" id="keyboard" aria-label="On-screen keyboard"></div>
+      </section>
+
+      <aside class="color-keys">
+        <h2>Color Keys</h2>
+        <div class="color-key">
+          <div class="key in-place"></div>
+          <p>Letter is correct and in the right place</p>
+        </div>
+        <div class="color-key">
+          <div class="key not-in-place"></div>
+          <p>Letter is in the word, wrong place</p>
+        </div>
+        <div class="color-key">
+          <div class="key wrong"></div>
+          <p>Letter is not in the word</p>
+        </div>
+        <div class="color-key">
+          <div class="key hint"></div>
+          <p>Revealed by a hint</p>
+        </div>
+        <div class="tips-box">
+          <h3>Quick Tips</h3>
+          <ul>
+            <li>Type letters directly or use the on-screen keyboard.</li>
+            <li>Press <strong>Enter</strong> to submit your guess.</li>
+            <li>Press <strong>Backspace</strong> to erase and step back.</li>
+          </ul>
+        </div>
+      </aside>
+    </main>
+
+    <footer>
+      <p>&copy; 2026 Guess The Word. All rights reserved.</p>
+    </footer>
+
+    <div class="message-container" role="dialog" aria-modal="true">
+      <div class="message">
+        <div class="modal-icon" id="modal-icon">🎉</div>
+        <h3 id="modal-title"></h3>
+        <p id="modal-subtitle"></p>
+        <div class="modal-stats">
+          <div class="modal-stat">
+            <span id="stat-played">0</span>
+            <small>Played</small>
+          </div>
+          <div class="modal-stat">
+            <span id="stat-winrate">0%</span>
+            <small>Win %</small>
+          </div>
+          <div class="modal-stat">
+            <span id="stat-streak">0</span>
+            <small>Streak</small>
+          </div>
+          <div class="modal-stat">
+            <span id="stat-best">0</span>
+            <small>Best</small>
+          </div>
+        </div>
+        <button class="play-again" type="button">Play Again</button>
+      </div>
+    </div>
+
+    <script src="./main.js"></script>
+  </body>
+</html>
